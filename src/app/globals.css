@@ -83,20 +83,22 @@ body {
 
 .hyck-glass-product-card {
   position: relative;
-  background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.9) 0%,
-    rgba(244, 244, 246, 0.72) 55%,
-    rgba(235, 235, 240, 0.8) 100%
-  );
-  backdrop-filter: blur(20px) saturate(145%);
-  -webkit-backdrop-filter: blur(20px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(232, 234, 240, 0.55) 62%,
+      rgba(216, 219, 228, 0.65) 100%
+    );
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
   box-shadow:
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.96),
-    inset 0 -2px 6px rgba(0, 0, 0, 0.04),
-    0 8px 24px rgba(0, 0, 0, 0.055),
-    0 1px 3px rgba(0, 0, 0, 0.035);
+    inset 0 1.5px 2px rgba(255, 255, 255, 1),
+    inset 0 -3px 10px rgba(15, 23, 42, 0.055),
+    0 0 0 1px rgba(15, 23, 42, 0.045),
+    0 12px 28px rgba(15, 23, 42, 0.07),
+    0 2px 6px rgba(15, 23, 42, 0.04);
 }
 
 .hyck-glass-product-card::before {
@@ -106,20 +108,23 @@ body {
   border-radius: inherit;
   pointer-events: none;
   background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0.1) 26%,
-    rgba(255, 255, 255, 0) 58%
+    135deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.18) 28%,
+    rgba(255, 255, 255, 0) 56%,
+    rgba(255, 255, 255, 0.14) 100%
   );
   z-index: 2;
 }
 
 .hyck-glass-product-card:hover {
+  border-color: rgba(255, 255, 255, 1);
   box-shadow:
-    inset 0 2px 4px rgba(255, 255, 255, 1),
-    inset 0 -3px 10px rgba(0, 0, 0, 0.055),
-    0 18px 38px rgba(0, 0, 0, 0.1),
-    0 2px 8px rgba(0, 0, 0, 0.05);
+    inset 0 2px 3px rgba(255, 255, 255, 1),
+    inset 0 -3px 10px rgba(15, 23, 42, 0.07),
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    0 20px 42px rgba(15, 23, 42, 0.11),
+    0 4px 10px rgba(15, 23, 42, 0.05);
 }
 
 ::-webkit-scrollbar {

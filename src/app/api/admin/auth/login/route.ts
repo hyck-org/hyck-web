@@ -55,11 +55,13 @@ export async function POST(request: Request) {
         );
       }
 
-      return NextResponse.json({
+      const response = NextResponse.json({
         authenticated: true,
         email: data.user.email,
         mode: "supabase",
       });
+      response.cookies.delete(DEMO_ADMIN_COOKIE);
+      return response;
     }
 
     // Demo Mode authentication

@@ -247,7 +247,7 @@ export function Navbar({ onOpenSearch, overlayHero = false }: NavbarProps) {
               <Link
                 href="/wishlist"
                 aria-label="Wishlist"
-                className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition hover:bg-white hover:text-zinc-950"
+                className="relative hidden h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition hover:bg-white hover:text-zinc-950 md:flex"
               >
                 <Heart className="h-4 w-4" />
                 {wishlistCount > 0 && (
@@ -310,13 +310,18 @@ export function Navbar({ onOpenSearch, overlayHero = false }: NavbarProps) {
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
-                    "rounded-xl px-4 py-3 text-sm font-medium transition",
+                    "flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition",
                     pathname === link.href
                       ? "bg-white text-zinc-950 font-semibold"
                       : "text-zinc-300 hover:bg-white/10 hover:text-white"
                   )}
                 >
-                  {link.label}
+                  <span>{link.label}</span>
+                  {link.href === "/wishlist" && wishlistCount > 0 && (
+                    <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-bold text-zinc-950">
+                      {wishlistCount}
+                    </span>
+                  )}
                 </Link>
               ))}
 

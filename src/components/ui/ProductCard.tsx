@@ -51,7 +51,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
         <div className="hyck-glass-product-card relative aspect-square overflow-hidden rounded-[22px] p-[3px] transition-all duration-300 group-hover:-translate-y-1">
           <Link
             href={`/product/${product.slug}`}
-            className="relative z-[1] block h-full w-full overflow-hidden rounded-[19px] bg-white/45"
+            className="relative z-[1] block h-full w-full overflow-hidden rounded-[19px]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

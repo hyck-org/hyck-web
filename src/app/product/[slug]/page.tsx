@@ -130,7 +130,7 @@ export default function ProductDetailPage({
           {/* Left: Gallery */}
           <div className="lg:col-span-7">
             <div className="hyck-glass-product-card aspect-square overflow-hidden rounded-[28px] p-1">
-              <div className="relative z-[1] h-full w-full overflow-hidden rounded-[24px] bg-white/50">
+              <div className="relative z-[1] h-full w-full overflow-hidden rounded-[24px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={images[selectedImageIdx]?.url || images[0].url}
