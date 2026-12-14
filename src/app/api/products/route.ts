@@ -41,6 +41,7 @@ const productSchema = z.object({
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
+    const includeInactive = searchParams.get("includeInactive") === "true";
     const products = await listProducts({
       category: searchParams.get("category") || undefined,
       search: searchParams.get("search") || undefined,
@@ -49,9 +50,18 @@ export async function GET(request: Request) {
       bestSellers: searchParams.get("bestSellers") === "true",
       featured: searchParams.get("featured") === "true",
       collection: searchParams.get("collection") || undefined,
-      includeInactive: searchParams.get("includeInactive") === "true",
+      includeInactive,
     });
-    return NextResponse.json({ products });
+    return NextResponse.json(
+      { products },
+      {
+        headers: {
+          "Cache-Control": includeInactive
+            ? "no-store"
+            : "public, s-maxage=60, stale-while-revalidate=300",
+        },
+      }
+    );
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Failed to load products" },

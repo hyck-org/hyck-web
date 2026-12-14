@@ -60,6 +60,8 @@ export function HomeView() {
             <img
               src={currentSlide.image_url}
               alt={currentSlide.title}
+              loading="eager"
+              fetchPriority="high"
               className="h-full w-full object-cover object-top sm:object-[70%_20%] transition-all duration-700"
             />
           )}
@@ -161,6 +163,7 @@ export function HomeView() {
                     <img
                       src={cat.image_url}
                       alt={cat.name}
+                      loading="eager"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>

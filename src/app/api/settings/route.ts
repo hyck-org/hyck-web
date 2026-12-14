@@ -5,7 +5,14 @@ import { getStoreSettings, updateStoreSettings } from "@/services/data-store";
 export async function GET() {
   try {
     const settings = await getStoreSettings();
-    return NextResponse.json({ settings });
+    return NextResponse.json(
+      { settings },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=120, stale-while-revalidate=600",
+        },
+      }
+    );
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Failed to load settings" },

@@ -1,6 +1,11 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { toast } from "sonner";
 import type {
   Category,
@@ -32,6 +37,7 @@ async function apiFetch<T>(url: string, init?: RequestInit): Promise<T> {
 export function useCategories(includeInactive = false) {
   return useQuery({
     queryKey: ["categories", includeInactive],
+    staleTime: includeInactive ? 30 * 1000 : 10 * 60 * 1000,
     queryFn: async () => {
       const data = await apiFetch<{ categories: Category[] }>(
         `/api/categories${includeInactive ? "?includeInactive=true" : ""}`
@@ -118,6 +124,8 @@ export function useProducts(filters: ProductsFilter = {}) {
 
   return useQuery({
     queryKey: ["products", filters],
+    staleTime: filters.includeInactive ? 30 * 1000 : 5 * 60 * 1000,
+    placeholderData: keepPreviousData,
     queryFn: async () => {
       const data = await apiFetch<{ products: Product[] }>(
         `/api/products${queryString ? `?${queryString}` : ""}`
@@ -131,6 +139,7 @@ export function useProduct(slug: string) {
   return useQuery({
     queryKey: ["product", slug],
     enabled: Boolean(slug),
+    staleTime: 5 * 60 * 1000,
     queryFn: async () => {
       const data = await apiFetch<{ product: Product }>(`/api/products/${slug}`);
       return data.product;
@@ -238,6 +247,8 @@ export function useDeleteCommunityVideo() {
 export function useOrders() {
   return useQuery({
     queryKey: ["orders"],
+    staleTime: 30 * 1000,
+    refetchOnWindowFocus: true,
     queryFn: async () => {
       const data = await apiFetch<{ orders: Order[] }>("/api/orders");
       return data.orders;
@@ -285,6 +296,7 @@ export function useDeleteOrder() {
 export function useStoreSettings() {
   return useQuery({
     queryKey: ["store-settings"],
+    staleTime: 10 * 60 * 1000,
     queryFn: async () => {
       const data = await apiFetch<{ settings: StoreSettings }>("/api/settings");
       return data.settings;
