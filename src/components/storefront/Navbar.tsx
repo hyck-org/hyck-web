@@ -92,7 +92,7 @@ export function Navbar({ onOpenSearch, overlayHero = false }: NavbarProps) {
           "z-40 w-full transition-all",
           overlayHero
             ? "absolute left-0 right-0 top-10 pt-4 sm:pt-5"
-            : "sticky top-0 bg-white/80 py-3 backdrop-blur-xl border-b border-zinc-100"
+            : "sticky top-0 border-b border-white/60 bg-[#ECEEF2]/80 py-3 backdrop-blur-xl"
         )}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6">

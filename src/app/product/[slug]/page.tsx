@@ -123,7 +123,7 @@ export default function ProductDetailPage({
             {product.category_name}
           </Link>
           <span>/</span>
-          <span className="text-zinc-900 font-medium">{product.name}</span>
+          <span className="font-medium text-zinc-900">{product.name}</span>
         </nav>
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -180,13 +180,13 @@ export default function ProductDetailPage({
           {/* Right: Details & Actions */}
           <div className="flex flex-col lg:col-span-5">
             <div className="flex items-center justify-between">
-              <span className="rounded-full bg-zinc-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-700">
+              <span className="rounded-full bg-white/75 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-700 backdrop-blur-md">
                 {product.category_name}
               </span>
               <div className="flex items-center gap-1 text-xs font-semibold text-zinc-800">
                 <Star className="h-3.5 w-3.5 fill-zinc-950 text-zinc-950" />
                 {product.rating.toFixed(1)}
-                <span className="font-normal text-zinc-400">
+                <span className="font-normal text-zinc-500">
                   ({product.reviews_count} reviews)
                 </span>
               </div>
@@ -230,7 +230,7 @@ export default function ProductDetailPage({
                   <span className="text-xs font-semibold uppercase tracking-wider text-zinc-700">
                     Select Size
                   </span>
-                  <span className="text-xs text-zinc-400">SKU: {product.sku}</span>
+                  <span className="text-xs text-zinc-500">SKU: {product.sku}</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {product.sizes.map((size) => (
@@ -242,7 +242,7 @@ export default function ProductDetailPage({
                         "min-w-[48px] rounded-xl border px-4 py-2.5 text-xs font-semibold transition",
                         activeSize === size
                           ? "border-zinc-950 bg-zinc-950 text-white"
-                          : "border-zinc-200 bg-white text-zinc-800 hover:border-zinc-400"
+                          : "border-white/80 bg-white/75 text-zinc-800 backdrop-blur-md hover:border-zinc-400"
                       )}
                     >
                       {size}
@@ -254,7 +254,7 @@ export default function ProductDetailPage({
 
             {/* Quantity & Stock */}
             <div className="mt-6 flex items-center gap-4">
-              <div className="inline-flex items-center rounded-full border border-zinc-200 bg-white px-2 py-1">
+              <div className="inline-flex items-center rounded-full border border-white/80 bg-white/75 px-2 py-1 backdrop-blur-md">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -262,7 +262,7 @@ export default function ProductDetailPage({
                 >
                   <Minus className="h-3.5 w-3.5" />
                 </button>
-                <span className="min-w-[32px] text-center text-sm font-bold">
+                <span className="min-w-[32px] text-center text-sm font-bold text-zinc-950">
                   {quantity}
                 </span>
                 <button
@@ -300,7 +300,7 @@ export default function ProductDetailPage({
                 type="button"
                 disabled={product.stock === 0}
                 onClick={handleBuyNow}
-                className="flex-1 rounded-full border border-zinc-950 bg-white py-3.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-950 hover:text-white disabled:opacity-50"
+                className="flex-1 rounded-full border border-zinc-950 bg-white/80 py-3.5 text-sm font-semibold text-zinc-950 backdrop-blur-md transition hover:bg-zinc-950 hover:text-white disabled:opacity-50"
               >
                 Buy Now
               </button>
@@ -309,10 +309,10 @@ export default function ProductDetailPage({
                 onClick={() => toggleWishlist(product)}
                 aria-label="Toggle wishlist"
                 className={cn(
-                  "flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition",
+                  "flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition",
                   wishlisted
-                    ? "border-zinc-950 bg-zinc-950 text-white"
-                    : "border-zinc-200 bg-white text-zinc-800 hover:border-zinc-950"
+                    ? "bg-zinc-950 text-white"
+                    : "hyck-glass-circle-btn text-zinc-800 hover:scale-105"
                 )}
               >
                 <Heart className={cn("h-5 w-5", wishlisted && "fill-current")} />
@@ -320,7 +320,7 @@ export default function ProductDetailPage({
             </div>
 
             {/* Care & Guarantees */}
-            <div className="mt-8 space-y-3 rounded-2xl border border-zinc-200/80 bg-zinc-50 p-4 text-xs text-zinc-600">
+            <div className="hyck-glass-panel mt-8 space-y-3 rounded-2xl p-4 text-xs text-zinc-600">
               {product.fabric_care && (
                 <div>
                   <span className="font-semibold text-zinc-900">
@@ -343,10 +343,10 @@ export default function ProductDetailPage({
 
         {/* You May Also Like */}
         {recommendations.length > 0 && (
-          <section className="mt-16 border-t border-zinc-100 pt-12 sm:mt-20 sm:pt-14">
+          <section className="mt-16 border-t border-zinc-200/80 pt-12 sm:mt-20 sm:pt-14">
             <div className="mb-6 flex items-center justify-between">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
                   Curated For You
                 </p>
                 <h2 className="mt-1 text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl">

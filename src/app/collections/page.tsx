@@ -49,7 +49,7 @@ export default function CollectionsPage() {
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-zinc-950 sm:text-5xl">
             HYCK Collections
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-500">
+          <p className="mt-3 text-sm leading-relaxed text-zinc-600">
             Cohesive monochrome capsules engineered to pair effortlessly across
             apparel, footwear, accessories, and fragrance.
           </p>

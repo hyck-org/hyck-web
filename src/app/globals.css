@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #eceef2;
   --foreground: #09090b;
 }
 
@@ -19,42 +19,81 @@ body {
 }
 
 /* ============================================================
-   HYCK Liquid-Glass / Frosted Bevel Surface System
-   Matches exact client glassmorphism spec for Category & Cards
+   HYCK Option A — Light Apple iOS Liquid Glass System
+   Directional specular rims + blurred monochrome studio backdrop
    ============================================================ */
-.hyck-glass-panel {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.52) 0%,
-    rgba(248, 248, 250, 0.78) 42%,
-    rgba(255, 255, 255, 0.94) 100%
-  );
-  backdrop-filter: blur(28px) saturate(160%);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
-  border: 1.5px solid rgba(255, 255, 255, 0.88);
-  box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.95),
-    inset 0 -2px 8px rgba(0, 0, 0, 0.04),
-    0 24px 60px rgba(0, 0, 0, 0.12),
-    0 4px 16px rgba(0, 0, 0, 0.05);
+
+/* Subtle monochrome studio ambient field so Liquid Glass visibly refracts light */
+.hyck-liquid-canvas {
+  background-color: #eceef2;
+  background-image:
+    radial-gradient(at 14% 24%, rgba(148, 163, 184, 0.22) 0px, transparent 42%),
+    radial-gradient(at 86% 18%, rgba(203, 213, 225, 0.35) 0px, transparent 46%),
+    radial-gradient(at 52% 52%, rgba(100, 116, 139, 0.14) 0px, transparent 48%),
+    radial-gradient(at 18% 78%, rgba(148, 163, 184, 0.2) 0px, transparent 45%),
+    radial-gradient(at 84% 82%, rgba(15, 23, 42, 0.08) 0px, transparent 44%);
+  background-attachment: fixed;
 }
 
+/* Outer Floating Glass Panel (Shop by Category) */
+.hyck-glass-panel {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(246, 247, 250, 0.62) 48%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  backdrop-filter: blur(32px) saturate(185%);
+  -webkit-backdrop-filter: blur(32px) saturate(185%);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 8px rgba(15, 23, 42, 0.05),
+    0 0 0 0.5px rgba(15, 23, 42, 0.07),
+    0 24px 60px rgba(15, 23, 42, 0.12),
+    0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.hyck-glass-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 255, 255, 0.22) 34%,
+    rgba(255, 255, 255, 0.14) 66%,
+    rgba(255, 255, 255, 0.94) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Liquid Glass Category Tile */
 .hyck-glass-tile {
   position: relative;
   background: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.85) 0%,
-    rgba(242, 242, 245, 0.65) 55%,
-    rgba(232, 232, 237, 0.72) 100%
+    145deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(241, 245, 249, 0.42) 100%
   );
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
   box-shadow:
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.95),
-    inset 0 -2px 5px rgba(0, 0, 0, 0.04),
-    0 6px 18px rgba(0, 0, 0, 0.055),
-    0 1px 2px rgba(0, 0, 0, 0.03);
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 6px rgba(15, 23, 42, 0.06),
+    inset 0 0 14px rgba(255, 255, 255, 0.35),
+    0 0 0 0.5px rgba(15, 23, 42, 0.07),
+    0 10px 24px rgba(15, 23, 42, 0.075),
+    0 2px 5px rgba(15, 23, 42, 0.04);
 }
 
 .hyck-glass-tile::before {
@@ -63,42 +102,66 @@ body {
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0.12) 28%,
-    rgba(255, 255, 255, 0) 60%
+  background: radial-gradient(
+    120% 80% at 15% 5%,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.12) 38%,
+    rgba(255, 255, 255, 0) 68%
   );
   z-index: 2;
 }
 
-.hyck-glass-tile:hover {
-  border-color: rgba(255, 255, 255, 1);
-  box-shadow:
-    inset 0 2px 4px rgba(255, 255, 255, 1),
-    inset 0 -3px 8px rgba(0, 0, 0, 0.06),
-    0 16px 34px rgba(0, 0, 0, 0.1),
-    0 2px 6px rgba(0, 0, 0, 0.05);
+/* Directional iOS Specular Rim on top-left & bottom-right corners */
+.hyck-glass-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 255, 255, 0.18) 36%,
+    rgba(255, 255, 255, 0.12) 64%,
+    rgba(255, 255, 255, 0.92) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
 }
 
+.hyck-glass-tile:hover {
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 1),
+    inset 0 -2px 8px rgba(15, 23, 42, 0.08),
+    inset 0 0 18px rgba(255, 255, 255, 0.45),
+    0 0 0 0.5px rgba(15, 23, 42, 0.09),
+    0 18px 36px rgba(15, 23, 42, 0.12),
+    0 3px 8px rgba(15, 23, 42, 0.05);
+}
+
+/* Liquid Glass Product Card */
 .hyck-glass-product-card {
   position: relative;
-  background:
-    radial-gradient(
-      circle at 50% 42%,
-      rgba(255, 255, 255, 0.85) 0%,
-      rgba(232, 234, 240, 0.55) 62%,
-      rgba(216, 219, 228, 0.65) 100%
-    );
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.22) 48%,
+    rgba(241, 245, 249, 0.44) 100%
+  );
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
   box-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 1),
-    inset 0 -3px 10px rgba(15, 23, 42, 0.055),
-    0 0 0 1px rgba(15, 23, 42, 0.045),
-    0 12px 28px rgba(15, 23, 42, 0.07),
-    0 2px 6px rgba(15, 23, 42, 0.04);
+    inset 0 1.5px 2.5px rgba(255, 255, 255, 0.96),
+    inset 0 -3px 10px rgba(15, 23, 42, 0.06),
+    inset 0 0 20px rgba(255, 255, 255, 0.32),
+    0 0 0 0.5px rgba(15, 23, 42, 0.075),
+    0 14px 34px rgba(15, 23, 42, 0.085),
+    0 2px 6px rgba(15, 23, 42, 0.045);
 }
 
 .hyck-glass-product-card::before {
@@ -107,24 +170,88 @@ body {
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.7) 0%,
-    rgba(255, 255, 255, 0.18) 28%,
-    rgba(255, 255, 255, 0) 56%,
-    rgba(255, 255, 255, 0.14) 100%
-  );
+  background:
+    radial-gradient(
+      115% 75% at 14% 4%,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.14) 36%,
+      rgba(255, 255, 255, 0) 64%
+    ),
+    radial-gradient(
+      70% 55% at 88% 96%,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0) 60%
+    );
   z-index: 2;
 }
 
+/* Directional iOS Liquid Glass Specular Rim */
+.hyck-glass-product-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.35px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.2) 34%,
+    rgba(255, 255, 255, 0.1) 66%,
+    rgba(255, 255, 255, 0.94) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+}
+
 .hyck-glass-product-card:hover {
-  border-color: rgba(255, 255, 255, 1);
   box-shadow:
     inset 0 2px 3px rgba(255, 255, 255, 1),
-    inset 0 -3px 10px rgba(15, 23, 42, 0.07),
-    0 0 0 1px rgba(15, 23, 42, 0.06),
-    0 20px 42px rgba(15, 23, 42, 0.11),
-    0 4px 10px rgba(15, 23, 42, 0.05);
+    inset 0 -3px 12px rgba(15, 23, 42, 0.075),
+    inset 0 0 24px rgba(255, 255, 255, 0.45),
+    0 0 0 0.5px rgba(15, 23, 42, 0.095),
+    0 22px 44px rgba(15, 23, 42, 0.13),
+    0 4px 10px rgba(15, 23, 42, 0.055);
+}
+
+/* Circular Liquid Glass Button (Wishlist Heart / Quick Actions) */
+.hyck-glass-circle-btn {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.95),
+    0 0 0 0.5px rgba(15, 23, 42, 0.08),
+    0 6px 16px rgba(15, 23, 42, 0.09);
+}
+
+.hyck-glass-circle-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 255, 255, 0.18) 45%,
+    rgba(255, 255, 255, 0.88) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 ::-webkit-scrollbar {
@@ -143,4 +270,28 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(113, 113, 122, 0.55);
+}
+
+/* ============================================================
+   HYCK Minimal Luxury Preloader Animations
+   ============================================================ */
+@keyframes hyckLetterWave {
+  0% {
+    opacity: 0;
+    transform: translateY(55%);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-10%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+.hyck-preloader-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: hyckLetterWave 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

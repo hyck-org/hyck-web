@@ -19,7 +19,7 @@ export function StorefrontShell({
   const [searchOpen, setSearchOpen] = useState(false);
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#F4F4F6] text-zinc-950">
+    <div className="hyck-liquid-canvas relative flex min-h-screen flex-col overflow-x-clip text-zinc-950">
       <AnnouncementBar />
       <Navbar
         onOpenSearch={() => setSearchOpen(true)}

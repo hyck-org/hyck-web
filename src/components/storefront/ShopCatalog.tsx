@@ -60,20 +60,20 @@ export function ShopCatalog({
     <StorefrontShell>
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-12">
         {/* Page Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-zinc-100 pb-3.5 lg:items-end lg:pb-8">
+        <div className="flex items-center justify-between gap-3 border-b border-zinc-200/80 pb-3.5 lg:items-end lg:pb-8">
           <div className="min-w-0">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-400 sm:text-xs">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-500 sm:text-xs">
               HYCK Catalog
             </p>
             <div className="mt-1 flex items-baseline gap-2.5">
               <h1 className="truncate text-2xl font-extrabold tracking-tight text-zinc-950 sm:text-3xl lg:text-4xl">
                 {activeCategoryObj ? activeCategoryObj.name : "All Essentials"}
               </h1>
-              <span className="shrink-0 text-xs font-medium text-zinc-400 lg:hidden">
+              <span className="shrink-0 text-xs font-medium text-zinc-500 lg:hidden">
                 ({products.length})
               </span>
             </div>
-            <p className="mt-2 hidden max-w-xl text-sm text-zinc-500 lg:block">
+            <p className="mt-2 hidden max-w-xl text-sm text-zinc-600 lg:block">
               {activeCategoryObj?.description ||
                 "Explore our complete lineup of T Shirts, Socks, Perfume, Cap, Bags, Shoes, and Towels."}
             </p>
@@ -95,7 +95,7 @@ export function ShopCatalog({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search products..."
-              className="w-full rounded-full border border-zinc-200 bg-zinc-50/80 py-2.5 pl-10 pr-8 text-xs text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-950 focus:bg-white focus:outline-none sm:text-sm"
+              className="w-full rounded-full border border-white/80 bg-white/75 py-2.5 pl-10 pr-8 text-xs text-zinc-950 placeholder:text-zinc-400 backdrop-blur-xl focus:border-zinc-950 focus:bg-white focus:outline-none sm:text-sm"
             />
             {search && (
               <button
@@ -113,7 +113,7 @@ export function ShopCatalog({
             type="button"
             onClick={() => setMobileFilterOpen(true)}
             aria-label="Open filters"
-            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-900 shadow-xs transition hover:border-zinc-950"
+            className="hyck-glass-circle-btn relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-zinc-900"
           >
             <SlidersHorizontal className="h-4 w-4" />
             {activeFilterCount > 0 && (
@@ -183,7 +183,7 @@ export function ShopCatalog({
                 "rounded-full px-4 py-2 text-xs font-semibold transition",
                 selectedCategory === "all"
                   ? "bg-zinc-950 text-white"
-                  : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
+                  : "border border-white/80 bg-white/65 text-zinc-700 backdrop-blur-md hover:bg-white"
               )}
             >
               All
@@ -197,7 +197,7 @@ export function ShopCatalog({
                   "rounded-full px-4 py-2 text-xs font-semibold transition",
                   selectedCategory === cat.slug
                     ? "bg-zinc-950 text-white"
-                    : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
+                    : "border border-white/80 bg-white/65 text-zinc-700 backdrop-blur-md hover:bg-white"
                 )}
               >
                 {cat.name}
@@ -213,7 +213,7 @@ export function ShopCatalog({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search products..."
-                className="w-full rounded-xl border border-zinc-200 bg-white py-2.5 pl-10 pr-8 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none"
+                className="w-full rounded-xl border border-white/80 bg-white/75 py-2.5 pl-10 pr-8 text-sm text-zinc-900 placeholder:text-zinc-400 backdrop-blur-md focus:border-zinc-900 focus:bg-white focus:outline-none"
               />
               {search && (
                 <button
@@ -227,7 +227,7 @@ export function ShopCatalog({
             </div>
 
             <div className="flex items-center gap-2">
-              <SlidersHorizontal className="h-4 w-4 text-zinc-400" />
+              <SlidersHorizontal className="h-4 w-4 text-zinc-500" />
               <CustomDropdown
                 options={SORT_OPTIONS}
                 value={sort}

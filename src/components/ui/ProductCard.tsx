@@ -48,10 +48,10 @@ export function ProductCard({ product, className }: ProductCardProps) {
   return (
     <>
       <div className={cn("group flex flex-col", className)}>
-        <div className="hyck-glass-product-card relative aspect-square overflow-hidden rounded-[22px] p-[3px] transition-all duration-300 group-hover:-translate-y-1">
+        <div className="hyck-glass-product-card relative aspect-square overflow-hidden rounded-[26px] p-[3px] transition-all duration-300 group-hover:-translate-y-1">
           <Link
             href={`/product/${product.slug}`}
-            className="relative z-[1] block h-full w-full overflow-hidden rounded-[19px]"
+            className="relative z-[1] block h-full w-full overflow-hidden rounded-[23px]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -62,16 +62,16 @@ export function ProductCard({ product, className }: ProductCardProps) {
             />
           </Link>
 
-          {/* Wishlist Button (top-right) */}
+          {/* Wishlist Button (top-right, Liquid Glass circle) */}
           <button
             type="button"
             onClick={() => toggleWishlist(product)}
             aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
             className={cn(
-              "absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-xl transition-all duration-200 sm:right-4 sm:top-4 sm:h-9 sm:w-9",
+              "absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 sm:right-4 sm:top-4 sm:h-9 sm:w-9",
               wishlisted
-                ? "border-zinc-950 bg-zinc-950 text-white shadow-sm"
-                : "border-white/80 bg-white/80 text-zinc-800 shadow-sm hover:bg-white hover:scale-105"
+                ? "border border-zinc-950 bg-zinc-950 text-white shadow-md"
+                : "hyck-glass-circle-btn text-zinc-800 hover:scale-105"
             )}
           >
             <Heart className={cn("h-3.5 w-3.5 sm:h-4 sm:w-4", wishlisted && "fill-current")} />

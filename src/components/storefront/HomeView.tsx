@@ -131,7 +131,7 @@ export function HomeView() {
       </section>
 
       {/* ======================================================= */}
-      {/* 2. SHOP BY CATEGORY (Overlapping Liquid Glass Card)     */}
+      {/* 2. SHOP BY CATEGORY (Light iOS Liquid Glass)            */}
       {/* ======================================================= */}
       <section className="relative z-20 mx-auto -mt-24 max-w-7xl px-4 sm:-mt-28 sm:px-6">
         <div className="hyck-glass-panel rounded-[32px] p-5 sm:p-8">
@@ -155,8 +155,8 @@ export function HomeView() {
                 href={`/shop/${cat.slug}`}
                 className="group flex w-[calc((100%-30px)/4)] flex-col items-center text-center sm:w-[calc((100%-42px)/4)] md:w-full"
               >
-                <div className="hyck-glass-tile aspect-square w-full overflow-hidden rounded-[18px] p-[3px] transition-all duration-300 group-hover:-translate-y-1 sm:rounded-[20px]">
-                  <div className="h-full w-full overflow-hidden rounded-[15px] bg-white/40 sm:rounded-[17px]">
+                <div className="hyck-glass-tile aspect-square w-full overflow-hidden rounded-[22px] p-[3px] transition-all duration-300 group-hover:-translate-y-1 sm:rounded-[24px]">
+                  <div className="h-full w-full overflow-hidden rounded-[19px] sm:rounded-[21px]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={cat.image_url}
@@ -257,9 +257,9 @@ export function HomeView() {
           <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
             {[1, 2, 3, 4].map((n) => (
               <div key={n} className="space-y-3">
-                <div className="aspect-square animate-pulse rounded-[22px] bg-zinc-100" />
-                <div className="h-4 w-2/3 animate-pulse rounded bg-zinc-100" />
-                <div className="h-4 w-1/3 animate-pulse rounded bg-zinc-100" />
+                <div className="aspect-square animate-pulse rounded-[26px] bg-white/60" />
+                <div className="h-4 w-2/3 animate-pulse rounded bg-white/60" />
+                <div className="h-4 w-1/3 animate-pulse rounded bg-white/60" />
               </div>
             ))}
           </div>
@@ -294,9 +294,9 @@ export function HomeView() {
             <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
               {[1, 2, 3, 4].map((n) => (
                 <div key={n} className="space-y-3">
-                  <div className="aspect-square animate-pulse rounded-[22px] bg-zinc-100" />
-                  <div className="h-4 w-2/3 animate-pulse rounded bg-zinc-100" />
-                  <div className="h-4 w-1/3 animate-pulse rounded bg-zinc-100" />
+                  <div className="aspect-square animate-pulse rounded-[26px] bg-white/60" />
+                  <div className="h-4 w-2/3 animate-pulse rounded bg-white/60" />
+                  <div className="h-4 w-1/3 animate-pulse rounded bg-white/60" />
                 </div>
               ))}
             </div>
@@ -314,7 +314,7 @@ export function HomeView() {
       {/* 6. BRAND PROMISE STRIP                                  */}
       {/* ======================================================= */}
       <section className="mx-auto mt-16 max-w-7xl px-4 sm:mt-20 sm:px-6">
-        <div className="grid grid-cols-1 gap-4 rounded-[28px] border border-zinc-200/80 bg-zinc-50/70 p-6 sm:grid-cols-3 sm:p-8">
+        <div className="hyck-glass-panel grid grid-cols-1 gap-4 rounded-[28px] p-6 sm:grid-cols-3 sm:p-8">
           <div className="flex items-start gap-4">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-zinc-950 text-white">
               <Truck className="h-5 w-5" />
@@ -323,7 +323,7 @@ export function HomeView() {
               <h3 className="text-sm font-bold text-zinc-950">
                 Free Express Shipping
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-zinc-500">
+              <p className="mt-1 text-xs leading-relaxed text-zinc-600">
                 Complimentary pan-India delivery on all orders above ₹999.
               </p>
             </div>
@@ -336,7 +336,7 @@ export function HomeView() {
               <h3 className="text-sm font-bold text-zinc-950">
                 Heavyweight Craftsmanship
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-zinc-500">
+              <p className="mt-1 text-xs leading-relaxed text-zinc-600">
                 240 GSM combed cotton, 600 GSM towels, and long-lasting Eau de Parfum.
               </p>
             </div>
@@ -349,7 +349,7 @@ export function HomeView() {
               <h3 className="text-sm font-bold text-zinc-950">
                 Secure Razorpay Checkout
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-zinc-500">
+              <p className="mt-1 text-xs leading-relaxed text-zinc-600">
                 Instant UPI, Cards, Netbanking & Cash on Delivery with order email alerts.
               </p>
             </div>

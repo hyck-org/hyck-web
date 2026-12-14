@@ -13,8 +13,8 @@ export default function WishlistPage() {
   return (
     <StorefrontShell>
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
-        <div className="border-b border-zinc-100 pb-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
+        <div className="border-b border-zinc-200/80 pb-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
             Saved Items
           </p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-zinc-950">

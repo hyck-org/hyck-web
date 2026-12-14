@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "sonner";
+import { HyckPreloader } from "@/components/ui/HyckPreloader";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
 
@@ -24,6 +25,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <WishlistProvider>
         <CartProvider>
+          <HyckPreloader />
           {children}
           {/* Right-side global toast notifications for both Storefront & Admin */}
           <Toaster
