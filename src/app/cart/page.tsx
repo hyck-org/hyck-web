@@ -36,7 +36,7 @@ export default function CartPage() {
             </p>
             <Link
               href="/shop"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-zinc-950 px-6 py-3 text-sm font-semibold text-white hover:bg-zinc-800"
+              className="hyck-glass-btn-dark mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
             >
               Continue Shopping
               <ArrowRight className="h-4 w-4" />
@@ -100,7 +100,7 @@ export default function CartPage() {
                     </div>
 
                     <div className="flex items-center justify-between gap-4 sm:justify-end">
-                      <div className="inline-flex items-center rounded-full border border-zinc-200">
+                      <div className="hyck-glass-btn-light inline-flex items-center rounded-full">
                         <button
                           type="button"
                           onClick={() =>
@@ -154,7 +154,7 @@ export default function CartPage() {
 
             {/* Order Summary */}
             <div className="lg:col-span-4">
-              <div className="sticky top-28 rounded-3xl border border-zinc-200 bg-zinc-50/70 p-6">
+              <div className="hyck-glass-panel sticky top-28 rounded-3xl p-6">
                 <h2 className="text-lg font-bold text-zinc-950">
                   Order Summary
                 </h2>
@@ -171,7 +171,7 @@ export default function CartPage() {
                       {shippingFee === 0 ? "FREE" : formatINR(shippingFee)}
                     </span>
                   </div>
-                  <div className="flex justify-between border-t border-zinc-200 pt-3 text-base font-extrabold text-zinc-950">
+                  <div className="flex justify-between border-t border-zinc-200/80 pt-3 text-base font-extrabold text-zinc-950">
                     <span>Total</span>
                     <span>{formatINR(total)}</span>
                   </div>
@@ -179,14 +179,14 @@ export default function CartPage() {
 
                 <Link
                   href="/checkout"
-                  className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-zinc-950 py-3.5 text-sm font-semibold text-white transition hover:bg-zinc-800"
+                  className="hyck-glass-btn-dark mt-6 flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-sm font-semibold"
                 >
                   Proceed to Checkout
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/shop"
-                  className="mt-3 block text-center text-xs font-semibold text-zinc-500 hover:text-zinc-950"
+                  className="hyck-glass-btn-light mt-3 flex w-full items-center justify-center rounded-full py-2.5 text-xs font-semibold"
                 >
                   Continue Shopping
                 </Link>

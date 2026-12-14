@@ -180,10 +180,10 @@ export function ShopCatalog({
               href="/shop"
               onClick={() => setSelectedCategory("all")}
               className={cn(
-                "rounded-full px-4 py-2 text-xs font-semibold transition",
+                "rounded-full px-4 py-2 text-xs font-semibold",
                 selectedCategory === "all"
-                  ? "bg-zinc-950 text-white"
-                  : "border border-white/80 bg-white/65 text-zinc-700 backdrop-blur-md hover:bg-white"
+                  ? "hyck-glass-btn-dark"
+                  : "hyck-glass-btn-light"
               )}
             >
               All
@@ -194,10 +194,10 @@ export function ShopCatalog({
                 href={`/shop/${cat.slug}`}
                 onClick={() => setSelectedCategory(cat.slug)}
                 className={cn(
-                  "rounded-full px-4 py-2 text-xs font-semibold transition",
+                  "rounded-full px-4 py-2 text-xs font-semibold",
                   selectedCategory === cat.slug
-                    ? "bg-zinc-950 text-white"
-                    : "border border-white/80 bg-white/65 text-zinc-700 backdrop-blur-md hover:bg-white"
+                    ? "hyck-glass-btn-dark"
+                    : "hyck-glass-btn-light"
                 )}
               >
                 {cat.name}
@@ -326,10 +326,10 @@ export function ShopCatalog({
                     type="button"
                     onClick={() => setSelectedCategory("all")}
                     className={cn(
-                      "rounded-full px-4 py-2 text-xs font-semibold transition",
+                      "rounded-full px-4 py-2 text-xs font-semibold",
                       selectedCategory === "all"
-                        ? "bg-zinc-950 text-white"
-                        : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
+                        ? "hyck-glass-btn-dark"
+                        : "hyck-glass-btn-light"
                     )}
                   >
                     All
@@ -340,10 +340,10 @@ export function ShopCatalog({
                       type="button"
                       onClick={() => setSelectedCategory(cat.slug)}
                       className={cn(
-                        "rounded-full px-4 py-2 text-xs font-semibold transition",
+                        "rounded-full px-4 py-2 text-xs font-semibold",
                         selectedCategory === cat.slug
-                          ? "bg-zinc-950 text-white"
-                          : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200"
+                          ? "hyck-glass-btn-dark"
+                          : "hyck-glass-btn-light"
                       )}
                     >
                       {cat.name}
@@ -357,7 +357,7 @@ export function ShopCatalog({
                 <label className="mb-2.5 block text-xs font-semibold uppercase tracking-wider text-zinc-500">
                   Sort By
                 </label>
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   {SORT_OPTIONS.map((option) => {
                     const isSelected = sort === option.value;
                     return (
@@ -366,10 +366,10 @@ export function ShopCatalog({
                         type="button"
                         onClick={() => setSort(option.value)}
                         className={cn(
-                          "flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-sm font-medium transition",
+                          "flex w-full items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium",
                           isSelected
-                            ? "border-zinc-950 bg-zinc-950 text-white"
-                            : "border-zinc-200 bg-white text-zinc-800 hover:bg-zinc-50"
+                            ? "hyck-glass-btn-dark"
+                            : "hyck-glass-btn-light"
                         )}
                       >
                         <span>{option.label}</span>
@@ -386,14 +386,14 @@ export function ShopCatalog({
               <button
                 type="button"
                 onClick={handleReset}
-                className="flex-1 rounded-full border border-zinc-200 py-3 text-sm font-semibold text-zinc-700 transition hover:bg-zinc-50"
+                className="hyck-glass-btn-light flex-1 rounded-full py-3 text-sm font-semibold"
               >
                 Reset
               </button>
               <button
                 type="button"
                 onClick={() => setMobileFilterOpen(false)}
-                className="flex-[2] rounded-full bg-zinc-950 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800"
+                className="hyck-glass-btn-dark flex-[2] rounded-full py-3 text-sm font-semibold"
               >
                 Show {products.length} {products.length === 1 ? "Item" : "Items"}
               </button>

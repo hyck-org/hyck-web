@@ -394,10 +394,10 @@ export default function CheckoutPage() {
                     type="button"
                     onClick={() => setPaymentMethod("razorpay")}
                     className={cn(
-                      "flex items-start gap-3 rounded-2xl border p-4 text-left transition",
+                      "flex items-start gap-3 rounded-2xl p-4 text-left",
                       paymentMethod === "razorpay"
-                        ? "border-zinc-950 bg-zinc-950 text-white"
-                        : "border-zinc-200 bg-white text-zinc-800 hover:border-zinc-400"
+                        ? "hyck-glass-btn-dark"
+                        : "hyck-glass-btn-light"
                     )}
                   >
                     <CreditCard className="mt-0.5 h-5 w-5 shrink-0" />
@@ -420,10 +420,10 @@ export default function CheckoutPage() {
                     type="button"
                     onClick={() => setPaymentMethod("cod")}
                     className={cn(
-                      "flex items-start gap-3 rounded-2xl border p-4 text-left transition",
+                      "flex items-start gap-3 rounded-2xl p-4 text-left",
                       paymentMethod === "cod"
-                        ? "border-zinc-950 bg-zinc-950 text-white"
-                        : "border-zinc-200 bg-white text-zinc-800 hover:border-zinc-400"
+                        ? "hyck-glass-btn-dark"
+                        : "hyck-glass-btn-light"
                     )}
                   >
                     <Truck className="mt-0.5 h-5 w-5 shrink-0" />
@@ -503,7 +503,7 @@ export default function CheckoutPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-zinc-950 py-3.5 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:opacity-60"
+                  className="hyck-glass-btn-dark mt-6 flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-sm font-semibold disabled:opacity-60"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   {paymentMethod === "razorpay"

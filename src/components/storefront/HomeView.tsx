@@ -95,7 +95,7 @@ export function HomeView() {
               <div className="mt-7 flex items-center gap-4">
                 <Link
                   href={currentSlide.cta_href}
-                  className="group inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-white/15 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-200 hover:bg-white hover:text-zinc-950"
+                  className="hyck-glass-btn-hero group inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold"
                 >
                   {currentSlide.cta_label}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -197,7 +197,7 @@ export function HomeView() {
               </div>
               <Link
                 href="/community"
-                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-white hover:text-zinc-950 sm:text-sm"
+                className="hyck-glass-btn-hero inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold sm:text-sm"
               >
                 <Play className="h-3.5 w-3.5 fill-current" />
                 Watch All

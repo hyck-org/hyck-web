@@ -98,7 +98,7 @@ export function CartDrawer() {
               <Link
                 href="/shop"
                 onClick={closeDrawer}
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-zinc-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800"
+                className="hyck-glass-btn-dark mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
               >
                 Shop Now
                 <ArrowRight className="h-4 w-4" />
@@ -155,7 +155,7 @@ export function CartDrawer() {
                     </div>
 
                     <div className="mt-2 flex items-center justify-between">
-                      <div className="inline-flex items-center rounded-full border border-zinc-200 bg-white">
+                      <div className="hyck-glass-btn-light inline-flex items-center rounded-full">
                         <button
                           type="button"
                           onClick={() =>
@@ -219,14 +219,14 @@ export function CartDrawer() {
               <Link
                 href="/cart"
                 onClick={closeDrawer}
-                className="flex items-center justify-center rounded-full border border-zinc-300 bg-white py-3 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-100"
+                className="hyck-glass-btn-light flex items-center justify-center rounded-full py-3 text-sm font-semibold"
               >
                 View Bag
               </Link>
               <Link
                 href="/checkout"
                 onClick={closeDrawer}
-                className="flex items-center justify-center gap-1.5 rounded-full bg-zinc-950 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800"
+                className="hyck-glass-btn-dark flex items-center justify-center gap-1.5 rounded-full py-3 text-sm font-semibold"
               >
                 Checkout
                 <ArrowRight className="h-4 w-4" />

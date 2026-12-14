@@ -223,7 +223,7 @@ export default function ProductDetailPage({
               {product.description}
             </p>
 
-            {/* Size Selector */}
+            {/* Size Selector (Liquid Glass Pills) */}
             {product.sizes && product.sizes.length > 0 && (
               <div className="mt-6">
                 <div className="mb-2.5 flex items-center justify-between">
@@ -232,17 +232,17 @@ export default function ProductDetailPage({
                   </span>
                   <span className="text-xs text-zinc-500">SKU: {product.sku}</span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2.5">
                   {product.sizes.map((size) => (
                     <button
                       key={size}
                       type="button"
                       onClick={() => setSelectedSize(size)}
                       className={cn(
-                        "min-w-[48px] rounded-xl border px-4 py-2.5 text-xs font-semibold transition",
+                        "min-w-[52px] rounded-2xl px-4 py-2.5 text-xs font-semibold",
                         activeSize === size
-                          ? "border-zinc-950 bg-zinc-950 text-white"
-                          : "border-white/80 bg-white/75 text-zinc-800 backdrop-blur-md hover:border-zinc-400"
+                          ? "hyck-glass-btn-dark"
+                          : "hyck-glass-btn-light"
                       )}
                     >
                       {size}
@@ -254,7 +254,7 @@ export default function ProductDetailPage({
 
             {/* Quantity & Stock */}
             <div className="mt-6 flex items-center gap-4">
-              <div className="inline-flex items-center rounded-full border border-white/80 bg-white/75 px-2 py-1 backdrop-blur-md">
+              <div className="hyck-glass-btn-light inline-flex items-center rounded-full px-2 py-1">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -283,7 +283,7 @@ export default function ProductDetailPage({
               </span>
             </div>
 
-            {/* CTAs */}
+            {/* CTAs (Liquid Glass Add to Bag, Buy Now & Wishlist) */}
             <div className="mt-7 flex gap-3">
               <button
                 type="button"
@@ -291,7 +291,7 @@ export default function ProductDetailPage({
                 onClick={() =>
                   addItem(product, { quantity, size: activeSize })
                 }
-                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-zinc-950 py-3.5 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:opacity-50"
+                className="hyck-glass-btn-dark flex flex-1 items-center justify-center gap-2 rounded-full py-3.5 text-sm font-semibold disabled:opacity-50"
               >
                 <ShoppingBag className="h-4 w-4" />
                 Add to Bag
@@ -300,7 +300,7 @@ export default function ProductDetailPage({
                 type="button"
                 disabled={product.stock === 0}
                 onClick={handleBuyNow}
-                className="flex-1 rounded-full border border-zinc-950 bg-white/80 py-3.5 text-sm font-semibold text-zinc-950 backdrop-blur-md transition hover:bg-zinc-950 hover:text-white disabled:opacity-50"
+                className="hyck-glass-btn-light flex-1 rounded-full py-3.5 text-sm font-semibold disabled:opacity-50"
               >
                 Buy Now
               </button>
@@ -311,7 +311,7 @@ export default function ProductDetailPage({
                 className={cn(
                   "flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition",
                   wishlisted
-                    ? "bg-zinc-950 text-white"
+                    ? "hyck-glass-btn-dark"
                     : "hyck-glass-circle-btn text-zinc-800 hover:scale-105"
                 )}
               >
